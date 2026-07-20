@@ -5,7 +5,7 @@ CREATE TABLE membre (
     id_membre      INT primary key ,
     nom VARCHAR(20) ,
     numero_itu VARCHAR(10),
-    image_profil VARCHAR(10)
+    image_profil VARCHAR(20)
 );
 
 CREATE TABLE categorie (
@@ -39,4 +39,61 @@ CREATE TABLE vente (
 ) 
 ; 
 
- 
+ insert into membre (id_membre , nom , numero_itu , image_profil) values 
+(1,'KOTO','ETU001000','images1.jpeg'),
+(2,'RABE','ETU001001','images2.jpeg'),
+(3,'RANDRIA','ETU001002','images3.jpeg'),
+(4,'NAIVO','ETU001003','images4.jpeg'),
+(5,'FETRA','ETU001004','images5.jpeg'),
+(6,'VAO','ETU001005','images6.jpeg'),
+(7,'TIANA','ETU001006','images7.jpeg'),
+(8,'RASOA','ETU001007','images8.jpeg'),
+(9,'LITA','ETU001008','images9.jpeg'),
+(10,'RAVAO','ETU001009','images10.jpeg');
+
+insert into categorie (id_categorie , nom_categorie) values 
+(1,'Plat'),
+(2,'Boisson'),
+(3,'Snack'),
+(4,'Dessert');
+
+
+INSERT INTO produit (id_produit, nom, id_categorie, prix_reference) VALUES
+(1,'Riz Poulet',1,5000),
+(2,'Riz Viande',1,6000),
+(3,'Spaghetti',1,4500),
+(4,'Pizza',1,8000),
+(5,'Eau',2,1000),
+(6,'Coca',2,2500),
+(7,'Jus Orange',2,3000),
+(8,'Cafe',2,1500),
+(9,'Chips',3,1200),
+(10,'Sandwich',3,3500),
+(11,'Biscuit',3,1000),
+(12,'Croissant',3,2000),
+(13,'Glace',4,2500),
+(14,'Gateau',4,3000),
+(15,'Yaourt',4,1800);
+
+
+INSERT INTO produit_membre (id_produit_membre,id_produit,id_membre,prix_vente,quantite_dispo,date_dispo) VALUES
+(1,1,1,5500,20,'2026-07-20'),
+(2,2,2,6500,15,'2026-07-20'),
+(3,3,3,5000,18,'2026-07-20'),
+(4,4,4,8500,10,'2026-07-20'),
+(5,5,5,1200,40,'2026-07-20'),
+(6,6,6,2800,35,'2026-07-20'),
+(7,7,7,3300,25,'2026-07-20'),
+(8,8,8,1800,30,'2026-07-20'),
+(9,9,9,1500,50,'2026-07-20'),
+(10,10,10,4000,20,'2026-07-20'),
+(11,1,2,5600,15,'2026-07-21'),
+(12,6,3,2700,25,'2026-07-21'),
+(13,10,4,3900,18,'2026-07-21'),
+(14,13,5,2800,12,'2026-07-21'),
+(15,14,6,3500,8,'2026-07-21'),
+(16,15,7,2000,16,'2026-07-21'),
+(17,11,8,1200,22,'2026-07-21'),
+(18,12,9,2300,14,'2026-07-21'),
+(19,2,10,6700,10,'2026-07-21'),
+(20,5,1,1300,30,'2026-07-21');
