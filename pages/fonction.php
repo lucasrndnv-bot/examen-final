@@ -132,4 +132,25 @@ function get_produits_membre($id){
     $sql="select id_produit_membre,produit.nom as nom,produit.prix_reference as prix_ref,produit_membre.prix_vente as prix_v,date_dispo as date,quantite_dispo from produit join produit_membre on produit.id_produit=produit_membre.id_produit join membre on produit_membre.id_membre=membre.id_membre where membre.id_membre='$id'";
     return get_all_lines($sql) ;
 }
+function get_all_produit_filtre()
+{
+    $sql="select pm.*,p.nom as produit,m.nom as vendeur,pm.sary
+    from produit_membre pm
+    join produit p on pm.id_produit=p.id_produit
+    join membre m on pm.id_membre=m.id_membre
+    where 1=1";
+
+
+    if(!empty($_GET["id_categorie"])){
+        $sql.=" and p.id_categorie=".$_GET["id_categorie"];
+    }
+
+
+    if(!empty($_GET["id_produit"])){
+        $sql.=" and p.id_produit=".$_GET["id_produit"];
+    }
+
+
+    return get_all_lines($sql);
+}
 ?>

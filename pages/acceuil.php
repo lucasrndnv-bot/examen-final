@@ -1,7 +1,9 @@
-<?php 
+<?php
 include("fonction.php");
 
-$pro = get_all_produit();
+$pro = get_all_produit_filtre();
+$cat = get_categories();
+$produits = get_produits();
 ?>
 
 <!DOCTYPE html>
@@ -31,11 +33,71 @@ $pro = get_all_produit();
 <a href="statistique.php"  class="text-white me-4">
     STATISTIQUE PAR CATEGORIE
 </a>
-<a href="modif.php"  class="text-white">
+<a href="modif.php"  class="text-white me-4">
     AJOUTER & MODIFIER PRODUIT 
 </a>
-
+<a href="login.php"  class="text-white">
+    DECONNEXION
+</a>
 </nav>
+<form method="get" class="card shadow p-4 mb-4">
+
+    <h5 class="mb-3">Filtrer les produits</h5>
+
+    <div class="row">
+
+        <div class="col-md-5">
+            <label class="form-label">Catégorie</label>
+
+            <select name="id_categorie" class="form-select">
+
+                <option value="">Toutes les catégories</option>
+
+                <?php foreach($cat as $c){ ?>
+
+                <option value="<?php echo $c["id_categorie"]; ?>">
+                    <?php echo $c["nom_categorie"]; ?>
+                </option>
+
+                <?php } ?>
+
+            </select>
+        </div>
+
+
+        <div class="col-md-5">
+
+            <label class="form-label">Produit</label>
+
+            <select name="id_produit" class="form-select">
+
+                <option value="">Tous les produits</option>
+
+                <?php foreach($produits as $p){ ?>
+
+                <option value="<?php echo $p["id_produit"]; ?>">
+                    <?php echo $p["nom"]; ?>
+                </option>
+
+                <?php } ?>
+
+            </select>
+
+        </div>
+
+
+        <div class="col-md-2 d-flex align-items-end">
+
+            <button class="btn btn-primary w-100">
+                
+                Filtrer
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
 <div class="container mt-4">
 
     <h1 class="text-center mb-4">CANTINE DE L'ETU</h1>

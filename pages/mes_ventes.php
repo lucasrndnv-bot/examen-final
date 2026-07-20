@@ -32,8 +32,11 @@ $total = get_total_ventes($id);
 <a href="statistique.php"  class="text-white me-4">
     STATISTIQUE PAR CATEGORIE
 </a>
-<a href="modif.php"  class="text-white">
+<a href="modif.php"  class="text-white me-4">
     AJOUTER & MODIFIER PRODUIT 
+</a>
+<a href="login.php"  class="text-white">
+    DECONNEXION
 </a>
 </nav>
 <div class="container mt-4">
