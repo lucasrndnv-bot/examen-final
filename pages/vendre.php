@@ -19,11 +19,11 @@ $produits = get_produits();
         Accueil
     </a>
 
-    <a href="vendre.php" class="text-white">
+    <a href="vendre.php" class="text-white me-4">
         Vendre
     </a>
     
-    <a href="mes_ventes.php">
+    <a href="mes_ventes.php" class="text-white" >
     Mes ventes
 </a>
 </nav>

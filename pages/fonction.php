@@ -81,4 +81,10 @@ function get_produit_membre($id){
     $sql="select * from produit_membre where id_produit_membre='$id' ";
     return get_one_line($sql) ;
 }
+function get_total_ventes($id_membre)
+{
+    $sql = "select sum(v.quantite * pm.prix_vente) as total from vente v join produit_membre pm on v.id_produit_membre = pm.id_produit_membre where pm.id_membre = '$id_membre' ";
+
+    return get_one_line($sql);
+}
 ?>
