@@ -1,0 +1,54 @@
+<?php
+function dbconnect()
+{
+    static $connect = null;
+
+    if ($connect === null) {
+        $connect = mysqli_connect('localhost', 'root', '', 'cantine');
+
+        if (!$connect) {
+            // Arrête le script et affiche une erreur si la connexion échoue
+            die('Erreur de connexion à la base de données : ' . mysqli_connect_error());
+        }
+
+        // Optionnel : définir l'encodage des caractères pour gérer les accents (UTF-8 recommandé)
+        mysqli_set_charset($connect, 'utf8mb4');
+    }
+
+    return $connect;
+}
+function get_all_lines($sql){
+    //echo $sql;
+    $req = mysqli_query(dbconnect(),$sql );
+    if (!$req) {
+        die('Erreur SQL : ' . mysqli_error(dbconnect()));
+    }
+    $result = array();
+    while ($line = mysqli_fetch_assoc($req)) {
+        $result[] = $line;
+    }
+    mysqli_free_result($req);
+    return $result;
+}
+
+function get_one_line($sql){
+
+    $req = mysqli_query(dbconnect(),$sql );
+    if (!$req) {
+        die('Erreur SQL : ' . mysqli_error(dbconnect()));
+    }
+    $result = mysqli_fetch_assoc($req);
+    mysqli_free_result($req);
+    return $result;
+}
+function get_all_etu(){
+    $sql="select numero_itu from membre";
+    return get_all_lines($sql);
+}
+function login($etu){
+    $sql="select numero_itu from membre where numero_itu='$etu'";
+    return get_all_lines($sql);
+}
+
+
+?>
