@@ -67,10 +67,10 @@ function inscription($etu,$nom){
 }
 function get_all_produit(){
     $sql="select id_produit_membre,produit.nom as produit , membre.nom as vendeur ,prix_vente , quantite_dispo , date_dispo from produit_membre join produit on produit.id_produit=produit_membre.id_produit join membre on membre.id_membre=produit_membre.id_membre ";
-    return get_one_line($sql);
+    return get_all_lines($sql);
 }
 function get_produits(){
     $sql="select * from produit ";
-    return get_one_line($sql)
+    return get_all_lines($sql) ;
 }
 ?>
