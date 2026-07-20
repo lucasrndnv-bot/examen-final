@@ -49,6 +49,20 @@ function login($etu){
     $sql="select numero_itu from membre where numero_itu='$etu'";
     return get_all_lines($sql);
 }
-
-
+function get_id_name($etu){
+    $sql="select id_membre,nom from membre where numero_itu='$etu'";
+    return get_one_line($sql);
+}
+function execute_query($sql)
+{
+    $req = mysqli_query(dbconnect(), $sql);
+    if (!$req) {
+        die('Erreur SQL : ' . mysqli_error(dbconnect()));
+    }
+    return $req;
+}
+function inscription($etu,$nom){
+    $sql="insert into membre (numero_itu,nom) values ('$etu','$nom')";
+    execute_query($sql);
+}
 ?>

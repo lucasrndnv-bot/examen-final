@@ -1,0 +1,14 @@
+<?php
+include("fonction.php");
+$etu=$_GET["etu"];
+$nom=$_GET["nom"];
+inscription($etu,$nom);
+$ins=login($etu);
+session_start();
+if(count($ins)==1){
+    $id=get_id_name($etu);
+    $_SESSION["membre_id"]=$id[0]["id_membre"];
+    $_SESSION["nom"]=$id[0]["nom"];
+    header("Location:acceuil.php");
+    exit;
+}

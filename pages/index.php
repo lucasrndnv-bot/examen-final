@@ -9,7 +9,7 @@
 <body>
 <h2>Login</h2>
 <form action="traitementLogin.php" method="get">
-    <p>ETU <input type="text" placeholder="ETU001234" name="etu"></p>
+    <p>ETU <input type="text" placeholder="ETU001000" name="etu"></p>
     <input type="submit" value="se connecter">
 </form>
 </body>

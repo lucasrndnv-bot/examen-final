@@ -1,8 +1,17 @@
 <?php
 include("fonction.php");
+session_start();
 $etu=$_GET["etu"];
 $ins=login($etu);
 if(count($ins)==1){
-    
+    $id=get_id_name($etu);
+    $_SESSION["membre_id"]=$id[0]["id_membre"];
+    $_SESSION["nom"]=$id[0]["nom"];
+    header("Location:acceuil.php");
+    exit;
+}
+if(count($ins)==0){
+    header("Location:inscription.php?etu=$etu");
+    exit;
 }
 ?>
