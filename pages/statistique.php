@@ -9,40 +9,75 @@ $cat = get_stat_categories();
 <head>
     <meta charset="UTF-8">
     <title>Statistiques</title>
+
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
 </head>
 
-<body>
+<body class="bg-light">
+<nav class="navbar navbar-expand bg-primary p-3">
+    <a href="acceuil.php" class="text-white me-4">
+        Accueil
+    </a>
 
-<h1>Statistiques des ventes</h1>
+    <a href="vendre.php" class="text-white me-4">
+        Vendre
+    </a>
 
-<table border="1">
-<tr>
-    <th>Catégorie</th>
-    <th>Nombre de ventes</th>
-    <th>Total (Ar)</th>
-</tr>
+    <a href="mes_ventes.php"  class="text-white me-4">
+    Mes ventes
+</a>
 
-<?php foreach($cat as $l){ ?>
+<a href="statistique.php"  class="text-white me-4">
+    STATISTIQUE PAR CATEGORIE
+</a>
+<a href="modif.php"  class="text-white">
+    AJOUTER & MODIFIER PRODUIT 
+</a>
 
-<tr>
-    <td>
-        <a href="categorie.php?id_categorie=<?php echo $l["id_categorie"]; ?>">
-            <?php echo $l["nom_categorie"]; ?>
-        </a>
-    </td>
+</nav>
+<div class="container mt-5">
 
-    <td>
-        <?php echo $l["nombre"]; ?>
-    </td>
+    <h1 class="text-center mb-4">Statistiques des ventes</h1>
 
-    <td>
-        <?php echo $l["total"]; ?> Ar
-    </td>
-</tr>
+    <div class="card shadow p-3">
 
-<?php } ?>
+        <table class="table table-bordered table-striped">
 
-</table>
+            <tr class="table-primary">
+                <th>Catégorie</th>
+                <th>Nombre de ventes</th>
+                <th>Total (Ar)</th>
+            </tr>
+
+            <?php foreach($cat as $l){ ?>
+
+            <tr>
+
+                <td>
+                    <a href="categorie.php?id_categorie=<?php echo $l["id_categorie"]; ?>">
+                        <?php echo $l["nom_categorie"]; ?>
+                    </a>
+                </td>
+
+                <td>
+                    <?php echo $l["nombre"]; ?>
+                </td>
+
+                <td>
+                    <?php echo $l["total"]; ?> Ar
+                </td>
+
+            </tr>
+
+            <?php } ?>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

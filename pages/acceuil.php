@@ -28,9 +28,13 @@ $pro = get_all_produit();
     Mes ventes
 </a>
 
-<a href="statistique.php"  class="text-white">
+<a href="statistique.php"  class="text-white me-4">
     STATISTIQUE PAR CATEGORIE
 </a>
+<a href="modif.php"  class="text-white">
+    AJOUTER & MODIFIER PRODUIT 
+</a>
+
 </nav>
 <div class="container mt-4">
 

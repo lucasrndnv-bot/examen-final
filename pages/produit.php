@@ -10,42 +10,54 @@ $membres = get_stat_membre($id_produit);
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Membres</title>
+    <title>Ventes par membre</title>
+
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
 </head>
 
-<body>
+<body class="bg-light">
 
-<h1>Ventes par membre</h1>
+<div class="container mt-5">
 
-<table border="1">
+    <h1 class="text-center mb-4">Ventes par membre</h1>
 
-<tr>
-    <th>Membre</th>
-    <th>Nombre de ventes</th>
-    <th>Total</th>
-</tr>
+    <div class="card shadow p-3">
 
-<?php foreach($membres as $m){ ?>
+        <table class="table table-bordered table-striped">
 
-<tr>
+            <tr class="table-primary">
+                <th>Membre</th>
+                <th>Nombre de ventes</th>
+                <th>Total</th>
+            </tr>
 
-    <td>
-        <?php echo $m["nom"]; ?>
-    </td>
+            <?php foreach($membres as $m){ ?>
 
-    <td>
-        <?php echo $m["nombre"]; ?>
-    </td>
+            <tr>
 
-    <td>
-        <?php echo $m["total"]; ?> Ar
-    </td>
+                <td>
+                    <?php echo $m["nom"]; ?>
+                </td>
 
-</tr>
+                <td>
+                    <?php echo $m["nombre"]; ?>
+                </td>
 
-<?php } ?>
+                <td>
+                    <?php echo $m["total"]; ?> Ar
+                </td>
 
-</table>
+            </tr>
+
+            <?php } ?>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

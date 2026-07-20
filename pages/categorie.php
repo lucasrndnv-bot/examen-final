@@ -11,40 +11,55 @@ $produits = get_stat_produit($id_categorie);
 <head>
     <meta charset="UTF-8">
     <title>Produits</title>
+
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
 </head>
 
-<body>
+<body class="bg-light">
 
-<h1>Ventes par produit</h1>
+<div class="container mt-5">
 
-<table border="1">
-<tr>
-    <th>Produit</th>
-    <th>Nombre de ventes</th>
-    <th>Total</th>
-</tr>
+    <h1 class="text-center mb-4">Ventes par produit</h1>
 
-<?php foreach($produits as $p){ ?>
+    <div class="card shadow p-3">
 
-<tr>
-    <td>
-        <a href="produit.php?id_produit=<?php echo $p["id_produit"]; ?>">
-            <?php echo $p["nom"]; ?>
-        </a>
-    </td>
+        <table class="table table-bordered table-striped">
 
-    <td>
-        <?php echo $p["nombre"]; ?>
-    </td>
+            <tr class="table-primary">
+                <th>Produit</th>
+                <th>Nombre de ventes</th>
+                <th>Total</th>
+            </tr>
 
-    <td>
-        <?php echo $p["total"]; ?> Ar
-    </td>
-</tr>
+            <?php foreach($produits as $p){ ?>
 
-<?php } ?>
+            <tr>
 
-</table>
+                <td>
+                    <a href="produit.php?id_produit=<?php echo $p["id_produit"]; ?>">
+                        <?php echo $p["nom"]; ?>
+                    </a>
+                </td>
+
+                <td>
+                    <?php echo $p["nombre"]; ?>
+                </td>
+
+                <td>
+                    <?php echo $p["total"]; ?> Ar
+                </td>
+
+            </tr>
+
+            <?php } ?>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -26,8 +26,14 @@ $total = get_total_ventes($id);
         Vendre
     </a>
     
-    <a href="mes_ventes.php" class="text-white" >
+    <a href="mes_ventes.php" class="text-white me-4" >
     Mes ventes
+</a>
+<a href="statistique.php"  class="text-white me-4">
+    STATISTIQUE PAR CATEGORIE
+</a>
+<a href="modif.php"  class="text-white">
+    AJOUTER & MODIFIER PRODUIT 
 </a>
 </nav>
 <div class="container mt-4">

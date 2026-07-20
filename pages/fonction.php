@@ -118,4 +118,18 @@ function get_stat_membre($id_produit)
 
     return get_all_lines($sql);
 }
+function modifier($id,$prix_ref,$prix_v,$nom_initial,$nom,$date,$dispo){
+    $sql="update produit_membre set prix_vente='$prix_v', date_dispo='$date', quantite_dispo='$dispo' where id_produit_membre='$id'";
+    execute_query($sql);
+    $sql2="update produit set nom='$nom',prix_reference='$prix_ref' where nom='$nom_initial'";
+    execute_query($sql2);
+}
+function ajouter_produit($produit,$membre,$prix,$quantité,$date,$sary){
+    $sql="insert into produit_membre (id_produit,id_membre,prix_vente,quantite_dispo,date_dispo,sary) values ('$produit','$membre','$prix','$quantité','$date','$sary')";
+    execute_query($sql);
+}
+function get_produits_membre($id){
+    $sql="select id_produit_membre,produit.nom as nom,produit.prix_reference as prix_ref,produit_membre.prix_vente as prix_v,date_dispo as date,quantite_dispo from produit join produit_membre on produit.id_produit=produit_membre.id_produit join membre on produit_membre.id_membre=membre.id_membre where membre.id_membre='$id'";
+    return get_all_lines($sql) ;
+}
 ?>
