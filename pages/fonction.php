@@ -73,4 +73,12 @@ function get_produits(){
     $sql="select * from produit ";
     return get_all_lines($sql) ;
 }
+function vendre($produit,$membre,$prix,$quantité,$date){
+    $sql="insert into produit_membre (id_produit,id_membre,prix_vente,quantite_dispo,date_dispo) values ('$produit','$membre','$prix','$quantité','$date')";
+    execute_query($sql);
+}
+function get_produit_membre($id){
+    $sql="select * from produit_membre where id_produit_membre='$id' ";
+    return get_one_line($sql) ;
+}
 ?>

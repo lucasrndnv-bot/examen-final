@@ -22,7 +22,7 @@ CREATE TABLE produit (
 ); 
 
 CREATE TABLE produit_membre (
-    id_produit_membre int primary key,
+    id_produit_membre int AUTO_INCREMENT  primary key,
     id_produit int ,
     id_membre int ,
     prix_vente int ,
@@ -31,7 +31,7 @@ CREATE TABLE produit_membre (
 );
 
 CREATE TABLE vente (
-    id_vente int primary key,
+    id_vente int   AUTO_INCREMENT  primary key,
     date_vente date ,
     heure_vente time ,
     id_produit_membre int ,

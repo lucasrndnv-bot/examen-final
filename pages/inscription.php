@@ -11,7 +11,7 @@ $etu=$_GET["etu"];
 </head>
 <body>
     <h2>remplir le nom</h2>
-    <form action="traitementInsc.php" method="get">
+    <form action="traitemenInsc.php" method="get">
     <p>nom <input type="text" name="nom"></p>
     <input type="hidden" value="<?php echo $etu;?>" name="etu">
     <input type="submit" value="se connecter">

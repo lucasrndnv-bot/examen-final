@@ -1,5 +1,7 @@
 <?php 
 include("fonction.php");
+session_start();
+echo $_SESSION["membre_id"];
 $pro = get_all_produit();
 ?>
 
@@ -14,7 +16,15 @@ $pro = get_all_produit();
 </head>
 
 <body class="bg-light">
+<nav class="navbar navbar-expand bg-primary p-3">
+    <a href="acceuil.php" class="text-white me-4">
+        Accueil
+    </a>
 
+    <a href="vendre.php" class="text-white">
+        Vendre
+    </a>
+</nav>
 <div class="container mt-4">
 
     <h1 class="text-center mb-4">CANTINE DE L'ETU</h1>
