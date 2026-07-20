@@ -7,10 +7,10 @@ $prix = $_POST["prix_vente"];
 $qte = $_POST["quantite_dispo"];
 $date = $_POST["date_dispo"];
 $id_membre=$_SESSION["membre_id"];
-//vendre($id_produit,$id_membre,$prix,$qte,$date);
-echo $id_membre ;
+vendre($id_produit,$id_membre,$prix,$qte,$date);
 
 
 
-//header("location:acceuil.php");
+
+header("location:acceuil.php");
 ?>

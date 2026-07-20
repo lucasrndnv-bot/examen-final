@@ -1,17 +1,27 @@
 <?php
-include("fonction.php");
 session_start();
-$etu=$_GET["etu"];
-$ins=login($etu);
-if(count($ins)==1){
-    $id=get_id_name($etu);
-    $_SESSION["membre_id"]=$id[0]["id_membre"];
-    $_SESSION["nom"]=$id[0]["nom"];
-    header("Location:acceuil.php");
+include("fonction.php");
+
+$etu = $_GET["etu"];
+
+$sql = "SELECT * FROM membre WHERE numero_itu='$etu'";
+
+$membre = get_all_lines($sql);
+
+
+if(count($membre) == 1){
+
+    $_SESSION["membre_id"] = $membre[0]["id_membre"];
+    $_SESSION["nom"] = $membre[0]["nom"];
+
+    header("Location: acceuil.php");
     exit;
-}
-if(count($ins)==0){
-    header("Location:inscription.php?etu=$etu");
+
+}else{
+
+    header("Location: inscription.php?etu=".$etu);
     exit;
+
 }
+
 ?>

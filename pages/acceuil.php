@@ -1,7 +1,6 @@
 <?php 
 include("fonction.php");
-session_start();
-echo $_SESSION["membre_id"];
+
 $pro = get_all_produit();
 ?>
 
@@ -24,6 +23,10 @@ $pro = get_all_produit();
     <a href="vendre.php" class="text-white">
         Vendre
     </a>
+    
+    <a href="mes_ventes.php">
+    Mes ventes
+</a>
 </nav>
 <div class="container mt-4">
 
