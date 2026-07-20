@@ -36,7 +36,7 @@ $produits = get_produits();
 <a href="modif.php"  class="text-white me-4">
     AJOUTER & MODIFIER PRODUIT 
 </a>
-<a href="login.php"  class="text-white">
+<a href="index.php"  class="text-white">
     DECONNEXION
 </a>
 </nav>

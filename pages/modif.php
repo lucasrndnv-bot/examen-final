@@ -34,7 +34,7 @@ $produits = get_produits_membre($_SESSION["membre_id"]);
 <a href="modif.php"  class="text-white me-4">
     AJOUTER & MODIFIER PRODUIT 
 </a>
-<a href="login.php"  class="text-white">
+<a href="index.php"  class="text-white">
     DECONNEXION
 </a>
 </nav>

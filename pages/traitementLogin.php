@@ -4,9 +4,9 @@ include("fonction.php");
 
 $etu = $_GET["etu"];
 
-$sql = "SELECT * FROM membre WHERE numero_itu='$etu'";
 
-$membre = get_all_lines($sql);
+
+$membre = login($etu);
 
 
 if(count($membre) == 1){
