@@ -2,7 +2,7 @@ DROP DATABASE IF EXISTS cantine ;
 create database cantine ;
 use cantine ;
 CREATE TABLE membre (
-    id_membre      INT primary key ,
+    id_membre      INT  AUTO_INCREMENT  primary key ,
     nom VARCHAR(20) ,
     numero_itu VARCHAR(10),
     image_profil VARCHAR(20)
@@ -39,17 +39,17 @@ CREATE TABLE vente (
 ) 
 ; 
 
- insert into membre (id_membre , nom , numero_itu , image_profil) values 
-(1,'KOTO','ETU001000','images1.jpeg'),
-(2,'RABE','ETU001001','images2.jpeg'),
-(3,'RANDRIA','ETU001002','images3.jpeg'),
-(4,'NAIVO','ETU001003','images4.jpeg'),
-(5,'FETRA','ETU001004','images5.jpeg'),
-(6,'VAO','ETU001005','images6.jpeg'),
-(7,'TIANA','ETU001006','images7.jpeg'),
-(8,'RASOA','ETU001007','images8.jpeg'),
-(9,'LITA','ETU001008','images9.jpeg'),
-(10,'RAVAO','ETU001009','images10.jpeg');
+ insert into membre ( nom , numero_itu , image_profil) values 
+('KOTO','ETU001000','images1.jpeg'),
+('RABE','ETU001001','images2.jpeg'),
+('RANDRIA','ETU001002','images3.jpeg'),
+('NAIVO','ETU001003','images4.jpeg'),
+('FETRA','ETU001004','images5.jpeg'),
+('VAO','ETU001005','images6.jpeg'),
+('TIANA','ETU001006','images7.jpeg'),
+('RASOA','ETU001007','images8.jpeg'),
+('LITA','ETU001008','images9.jpeg'),
+('RAVAO','ETU001009','images10.jpeg');
 
 insert into categorie (id_categorie , nom_categorie) values 
 (1,'Plat'),
