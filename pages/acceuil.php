@@ -24,9 +24,12 @@ $pro = get_all_produit();
         Vendre
     </a>
 
-    <a href="mes_ventes.php"  class="text-white">
+    <a href="mes_ventes.php"  class="text-white me-4">
     Mes ventes
-</a>
+    </a>
+    <a href="modif.php"  class="text-white">
+    Ajouter ou modifier
+    </a>
 </nav>
 <div class="container mt-4">
 
