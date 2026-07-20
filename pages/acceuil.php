@@ -35,11 +35,12 @@ $pro = get_all_produit();
     <div class="row">
 
         <?php foreach($pro as $l){ ?>
+        
 
         <div class="col-md-3 mb-4">
 
             <div class="card p-3 shadow">
-
+                <img src="../images/<?php echo $l["sary"] ?>" width="200" height="200" >
                 <h5><?php echo $l["produit"]; ?></h5>
 
                 <p><b>Vendeur :</b> <?php echo $l["vendeur"]; ?></p>

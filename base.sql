@@ -97,3 +97,25 @@ INSERT INTO produit_membre (id_produit_membre,id_produit,id_membre,prix_vente,qu
 (18,12,9,2300,14,'2026-07-21'),
 (19,2,10,6700,10,'2026-07-21'),
 (20,5,1,1300,30,'2026-07-21');
+
+alter TABLE produit_membre add sary varchar(20) ;
+update produit_membre set sary='1.jpeg' where id_produit_membre=1;    
+update produit_membre set sary='4.jpeg' where id_produit_membre=2;    
+update produit_membre set sary='6.jpeg' where id_produit_membre=3;   
+update produit_membre set sary='12.jpeg' where id_produit_membre=4;  
+update produit_membre set sary='7.jpeg' where id_produit_membre=5;   
+update produit_membre set sary='9.jpeg' where id_produit_membre=6;   
+update produit_membre set sary='10.jpeg' where id_produit_membre=7;   
+update produit_membre set sary='11.jpeg' where id_produit_membre=8;  
+update produit_membre set sary='13.jpeg' where id_produit_membre=9; 
+update produit_membre set sary='14.jpeg' where id_produit_membre=10; 
+update produit_membre set sary='2.jpeg' where id_produit_membre=11;   
+update produit_membre set sary='15.jpeg' where id_produit_membre=12; 
+update produit_membre set sary='14.jpeg' where id_produit_membre=13; 
+update produit_membre set sary='18.jpeg' where id_produit_membre=14; 
+update produit_membre set sary='17.jpeg' where id_produit_membre=15; 
+update produit_membre set sary='20.jpeg' where id_produit_membre=16; 
+update produit_membre set sary='16.jpeg' where id_produit_membre=17; 
+update produit_membre set sary='19.jpeg' where id_produit_membre=18; 
+update produit_membre set sary='5.jpeg' where id_produit_membre=19;   
+update produit_membre set sary='21.jpeg' where id_produit_membre=20; 

@@ -20,3 +20,12 @@ Lucas ETU004809 && Johann ETU004772
         -inscription.php
         -traitementInscri.php
     fonction.php (ok)
+    mes_vente.php
+
+    -VERSION 2
+        -ajouter les photos des plats (ok)
+            -images (ok)
+            -champs (ok)
+            -fonction (ok)
+            -base (ok)
+            -acceuil.php
