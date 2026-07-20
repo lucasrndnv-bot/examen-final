@@ -14,5 +14,9 @@ Lucas ETU004809 && Johann ETU004772
             -20 produits a vendre
         -images (ok)
 
-
-        
+    -pages (ok)
+        -login
+        -traitementLogin.php
+        -inscription.php
+        -traitementInscri.php
+    fonction.php (ok)
