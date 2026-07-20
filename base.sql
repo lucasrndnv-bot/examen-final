@@ -15,7 +15,7 @@ CREATE TABLE categorie (
 );
 
 CREATE TABLE produit (
-   id_produit int primary key,
+   id_produit int AUTO_INCREMENT primary key,
    nom VARCHAR(20),
     id_categorie int ,
     prix_reference int 
@@ -98,6 +98,25 @@ INSERT INTO produit_membre (id_produit_membre,id_produit,id_membre,prix_vente,qu
 (19,2,10,6700,10,'2026-07-21'),
 (20,5,1,1300,30,'2026-07-21');
 
+
+insert into vente (date_vente, heure_vente, id_produit_membre, quantite) values
+('2026-07-20','08:30:00',1,3),
+('2026-07-20','09:00:00',2,2),
+('2026-07-20','09:15:00',5,5),
+('2026-07-20','10:00:00',6,4),
+('2026-07-20','10:30:00',9,6),
+('2026-07-20','11:00:00',10,3),
+('2026-07-20','11:30:00',3,2),
+('2026-07-21','08:45:00',11,4),
+('2026-07-21','09:20:00',12,5),
+('2026-07-21','09:45:00',14,2),
+('2026-07-21','10:15:00',15,3),
+('2026-07-21','10:40:00',17,6),
+('2026-07-21','11:10:00',18,2),
+('2026-07-21','11:45:00',19,3),
+('2026-07-21','12:00:00',20,7);
+
+
 alter TABLE produit_membre add sary varchar(20) ;
 update produit_membre set sary='1.jpeg' where id_produit_membre=1;    
 update produit_membre set sary='4.jpeg' where id_produit_membre=2;    
@@ -119,3 +138,26 @@ update produit_membre set sary='16.jpeg' where id_produit_membre=17;
 update produit_membre set sary='19.jpeg' where id_produit_membre=18; 
 update produit_membre set sary='5.jpeg' where id_produit_membre=19;   
 update produit_membre set sary='21.jpeg' where id_produit_membre=20; 
+
+create TABLE categorie_produit (
+    id_categorie_produit int AUTO_INCREMENT  primary key,
+    id_categorie int ,
+    id_produit int 
+);
+insert into categorie_produit (id_categorie ,id_produit) values 
+(1,1),
+(1,2),
+(1,3),
+(1,4),
+(2,5),
+(2,6),
+(2,7),
+(2,8),
+(3,9),
+(3,10),
+(3,11),
+(3,12),
+(4,13),
+(4,14),
+(4,15);
+

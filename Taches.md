@@ -28,4 +28,9 @@ Lucas ETU004809 && Johann ETU004772
             -champs (ok)
             -fonction (ok)
             -base (ok)
-            -acceuil.php
+            -acceuil.php(ok)
+
+        -statistique en cours (en cours)
+
+
+        -

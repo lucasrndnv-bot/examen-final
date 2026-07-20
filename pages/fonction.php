@@ -94,4 +94,28 @@ function get_sary($id_produit){
 
     return get_one_line($sql);
 }
+function get_categories(){
+    $sql="select * from categorie ";
+    return get_all_lines($sql) ;
+}
+
+
+function get_stat_categories()
+{
+    $sql="select c.id_categorie,c.nom_categorie,count(v.id_vente) as nombre,sum(v.quantite*pm.prix_vente) as total from vente v join produit_membre pm on v.id_produit_membre=pm.id_produit_membre join produit p on pm.id_produit=p.id_produit join categorie c on p.id_categorie=c.id_categorie group by c.id_categorie";
+
+    return get_all_lines($sql);
+}
+function get_stat_produit($id_categorie)
+{
+    $sql="select p.id_produit,p.nom,count(v.id_vente) as nombre,sum(v.quantite*pm.prix_vente) as total from vente v join produit_membre pm on v.id_produit_membre=pm.id_produit_membre join produit p on pm.id_produit=p.id_produit where p.id_categorie='$id_categorie' group by p.id_produit";
+
+    return get_all_lines($sql);
+}
+function get_stat_membre($id_produit)
+{
+    $sql="select m.id_membre,m.nom,count(v.id_vente) as nombre,sum(v.quantite*pm.prix_vente) as total from vente v join produit_membre pm on v.id_produit_membre=pm.id_produit_membre join membre m on pm.id_membre=m.id_membre where pm.id_produit='$id_produit' group by m.id_membre";
+
+    return get_all_lines($sql);
+}
 ?>
