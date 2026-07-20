@@ -46,7 +46,9 @@ $produits = get_produits();
             <label class="form-label">Date disponible :</label>
             <input type="date" name="date_dispo" class="form-control mb-3">
 
-
+            <label>Photos :</label>
+            <input type="texte" name="sary" class="form-control mb-3">
+            
             <button type="submit" class="btn btn-primary w-100">
                 Ajouter
             </button>
