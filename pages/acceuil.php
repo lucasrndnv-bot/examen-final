@@ -130,7 +130,7 @@ $profil=get_profil($id);
 
                 <p><b>Disponible :</b> <?php echo $l["quantite_dispo"]; ?></p>
 
-                <form action="acheter.php" method="post">
+                <form action="acheter.php" method="get">
 
                     <input type="hidden" name="id_produit_membre" value="<?php echo $l["id_produit_membre"]; ?>">
 

@@ -1,12 +1,23 @@
 <?php
 include("fonction.php");
 
-$id = $_POST["id_produit_membre"];
-$qte = $_POST["quantite"];
+$id = $_GET["id_produit_membre"];
+$qte = $_GET["quantite"];
 
 // récupérer le stock actuel
 $p = get_produit_membre($id);
-
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="bootstrap/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<?php
 if($qte <= $p["quantite_dispo"]){
 
     // enregistrer la vente
@@ -23,8 +34,27 @@ if($qte <= $p["quantite_dispo"]){
     echo "Achat effectué";
 
 }else{
-    echo "Quantité insuffisante";
-}
+    echo "Quantité insuffisante";?>
+    <p><b>Le nombre de stock restant est :</b> <?php echo $p["quantite_dispo"] ?></p> 
+  
+   <div class="text-center mt-3">
 
-?>
-<a href="acceuil.php">RETOUR</a>
+        <form action="acheter.php?id_produit_membre=<?php echo $id ?>&quantite=<?php echo $p["quantite_dispo"] ?>">
+            <button type="submit" class="btn btn-primary">
+                ACHETER LE RESTE DU STOCK
+            </button>
+        </form>
+
+    </div>
+ <?php }
+
+?><div class="text-center mt-3">
+<form action="acceuil.php">
+            <button type="submit" class="btn btn-primary">
+                RETOUR
+            </button>
+        </form>
+        </div>
+</body>
+</html>
+
