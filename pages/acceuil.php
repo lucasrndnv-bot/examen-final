@@ -1,9 +1,13 @@
 <?php
 include("fonction.php");
+session_start();
+$id=$_SESSION["membre_id"];
 
 $pro = get_all_produit_filtre();
 $cat = get_categories();
 $produits = get_produits();
+$profil=get_profil($id);
+
 ?>
 
 <!DOCTYPE html>
@@ -37,9 +41,16 @@ $produits = get_produits();
     AJOUTER & MODIFIER PRODUIT 
 </a>
 <a href="index.php"  class="text-white">
-    DECONNEXION
+    DECONNEXION 
 </a>
+<div class="ms-auto">
+    <img src="../images/<?php echo $profil["image_profil"] ?>"
+         width="50"
+         height="50"
+         class="rounded-circle border border-white">
+</div>
 </nav>
+
 <form method="get" class="card shadow p-4 mb-4">
 
     <h5 class="mb-3">Filtrer les produits</h5>

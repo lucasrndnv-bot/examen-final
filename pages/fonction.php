@@ -153,4 +153,8 @@ function get_all_produit_filtre()
 
     return get_all_lines($sql);
 }
+function get_profil($id){
+    $sql="select image_profil from membre where id_membre='$id' ";
+    return get_one_line($sql) ;
+}
 ?>

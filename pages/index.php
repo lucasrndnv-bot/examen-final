@@ -25,6 +25,7 @@ session_destroy();
             <input type="text" 
                    name="etu" 
                    placeholder="ETU001000" 
+                   value="ETU001000"
                    class="form-control">
         </div>
 
@@ -36,4 +37,3 @@ session_destroy();
 
 </div>
 
-</
